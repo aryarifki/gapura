@@ -1,4 +1,10 @@
-# 🏛️ Gapura Media Engine (GME v2.1)
+# Gapura Media Engine (GME v2.1)
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Stack-JavaScript-1E293B?style=flat-square&logo=javascript&logoColor=white" alt="Primary Stack: JavaScript" />
+  <a href="https://gapuramedia.my.id"><img src="https://img.shields.io/badge/Live-gapuramedia.my.id-0F766E?style=flat-square" alt="Live: gapuramedia.my.id" /></a>
+  <img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="License: MIT" />
+</p>
 > **Ruang Redaksi Politik, Sosial, Hukum, Lingkungan & Ekonomi Nasional termasuk Bursa Saham**
 > Akun Instagram Resmi: **[`@gapuramedia`](https://instagram.com/gapuramedia)**  
 > Portal Dashboard: **[https://gapura.avenia.my.id](https://gapura.avenia.my.id)** · Situs Artikel: **[https://gapuramedia.my.id](https://gapuramedia.my.id)**
@@ -38,7 +44,16 @@
 
 ---
 
-## 📌 Ringkasan Proyek
+## Table of Contents
+
+- [Ringkasan Proyek](#ringkasan-proyek)
+- [Fitur Utama & Batas Implementasi Saat Ini](#fitur-utama--batas-implementasi-saat-ini)
+- [Panduan Cepat Penggunaan Aplikasi](#panduan-cepat-penggunaan-aplikasi)
+- [Stack Teknologi](#stack-teknologi)
+- [Status Pengembangan, Isu & Roadmap](#status-pengembangan-isu--roadmap)
+- [Operasional Layanan (Systemd Commands)](#operasional-layanan-systemd-commands)
+
+## Ringkasan Proyek
 
 ### Self-hosting dari checkout bersih
 
@@ -65,7 +80,7 @@ flowchart TD
 
 ---
 
-## ✨ Fitur Utama & Batas Implementasi Saat Ini
+## Fitur Utama & Batas Implementasi Saat Ini
 
 1. **Dashboard Review Editorial Realtime**
    - Panel pemantauan metrik kurasi: jumlah item mentah, topik lolos analisis, draf siap review, dan postingan terbit.
@@ -147,7 +162,7 @@ flowchart TD
 
 ---
 
-## 🚀 Panduan Cepat Penggunaan Aplikasi
+## Panduan Cepat Penggunaan Aplikasi
 
 Panduan lengkap langkah demi langkah tersedia di:  
 👉 **[`docs/PANDUAN_PENGGUNAAN.md`](docs/PANDUAN_PENGGUNAAN.md)**
@@ -166,7 +181,7 @@ layanan internal bukan kredensial login dashboard.
 
 ---
 
-## 🛠️ Stack Teknologi
+## Stack Teknologi
 
 - **Backend & API Server:** Node.js v24 (ESM), Express.js
 - **Render Engine:** `@vercel/satori` (JSX to SVG) + `sharp` (SVG to PNG)
@@ -178,7 +193,7 @@ layanan internal bukan kredensial login dashboard.
 
 ---
 
-## 📋 Status Pengembangan, Isu & Roadmap
+## Status Pengembangan, Isu & Roadmap
 
 Dokumen evaluasi teknis, daftar permasalahan yang telah diselesaikan, dan fitur yang belum selesai dapat dibaca di:  
 👉 **[`docs/STATUS_DAN_ROADMAP_FITUR.md`](docs/STATUS_DAN_ROADMAP_FITUR.md)**
@@ -221,7 +236,7 @@ Dokumen evaluasi teknis, daftar permasalahan yang telah diselesaikan, dan fitur 
 
 ---
 
-## 💻 Operasional Layanan (Systemd Commands)
+## Operasional Layanan (Systemd Commands)
 
 **Sumber kebenaran scheduler adalah unit yang terpasang beserta status runtime
 systemd**, termasuk drop-in jika ada. Berkas terlacak di [`deploy/`](deploy/)
@@ -297,3 +312,13 @@ operasional publish tersedia di
 
 ---
 *© 2026 Gapura Media — Politik, Sosial, Hukum, Lingkungan & Ekonomi Nasional termasuk Bursa Saham.*
+
+---
+
+## License
+
+Licensed under MIT License. See [LICENSE](LICENSE) for full terms.
+
+---
+
+<p align="center">Maintained by <a href="https://github.com/aryarifki">Arya Rifki</a> · <a href="https://avenia.my.id">avenia.my.id</a></p>
