@@ -55,6 +55,7 @@ import { assertNewsEditorialInput, createTopicEditorialInputLoader, resolveTopic
 import { computeNextPublishSlot, loadOccupiedPublishDates, loadPublishingScheduleConfig } from '../common/publish-schedule.js';
 import { publishDraftNow } from './publish-now.js';
 import { createIntakeGuard } from './intake-guard.js';
+import { createExternalPublicationGuard, recordExternalPublication } from './external-publication.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -63,6 +64,7 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 const accessGuardOptions = { publicOrigin: process.env.GAPURA_PUBLIC_ORIGIN || '' };
 const intakeGuard = createIntakeGuard({ token: process.env.GAPURA_INTAKE_TOKEN || '' });
+const externalPublicationGuard = createExternalPublicationGuard({ token: process.env.GAPURA_INTAKE_TOKEN || '' });
 const app = express();
 app.use('/api', createOriginGuard(accessGuardOptions));
 // Manual uploads embed one bounded base64 raster, so this route parses its own
@@ -673,6 +675,19 @@ app.post('/api/drafts/:id/publish-now', async (req, res) => {
     return res.status(result.httpStatus).json(result.body);
   } catch (err) {
     console.error('[Web API] Error publishing draft now:', err);
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+// 3c. Record a publication that already happened outside the container.
+// This is reconciliation only: it never calls Meta or publish-now.
+app.post('/api/drafts/:id/external-publication', externalPublicationGuard, async (req, res) => {
+  const draftId = parseInt(req.params.id, 10);
+  try {
+    const result = await recordExternalPublication({ pool, draftId, body: req.body || {} });
+    return res.status(result.httpStatus).json(result.body);
+  } catch (err) {
+    console.error('[Web API] Error recording external publication:', err);
     return res.status(500).json({ error: err.message });
   }
 });
